@@ -40,7 +40,7 @@ Clean an email list **without sending a single email**. For each address you get
 | `timeoutSeconds` | integer | Wait per mail server answer. Default `12` |
 
 ```json
-{"emails": ["jane.doe@yahoo.com", "someone@outlook.com", "sales@example.com"], "greylistRetrySeconds": 60}
+{"emails": ["jane.doe@example.com", "someone@outlook.com", "sales@example.com"], "greylistRetrySeconds": 60}
 ```
 
 ## Output
