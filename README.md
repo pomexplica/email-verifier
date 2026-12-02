@@ -88,7 +88,7 @@ Clean an email list **without sending a single email**. For each address you get
 
 **What is a catch-all domain?** A domain that accepts mail for every address (Google itself does this on google.com). The server cannot tell you whether a specific person exists there.
 
-**Is it legal?** It uses public DNS records, the standard SMTP conversation every mail server offers, and the public sign-in/sign-up lookups of Yahoo and Microsoft. You are responsible for how you use the results.
+**Is it legal?** Web scraping is legal if you are extracting publicly available data. It uses public DNS records, the standard SMTP conversation every mail server offers, and the public sign-in/sign-up lookups of Yahoo and Microsoft. You are responsible for how you use the results.
 
 ---
 
