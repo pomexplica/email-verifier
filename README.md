@@ -1,12 +1,12 @@
 # Email Verifier - Bulk SMTP, Catch-All, Disposable & Role Check
 
-Verify email lists without sending a message: syntax, MX, a real SMTP mailbox check, catch-all domains, disposable and role addresses, provider (Gmail, Outlook, Yahoo...) and typo fix. Yahoo/Outlook by account lookup. Pay only for conclusive results; unknowns and syntax errors are free.
+Verify email lists without sending a message: syntax, MX, a real SMTP mailbox check, catch-all domains, disposable and role addresses, provider (Gmail, Outlook, Yahoo...) and typo fix. Yahoo/Outlook by account lookup. Pay per email checked; syntax errors are free.
 
 **[Run it on Apify](https://apify.com/pomlabs/email-verifier?utm_source=github&utm_medium=readme&utm_campaign=email-verifier)**: no install, free credit on a new Apify account.
 
 Clean an email list **without sending a single email**. For each address you get a clear status (`valid`, `invalid`, `catch_all`, `unknown`, `disposable` or `role`), the reason, the mail server's own reply (code and text), the provider (Gmail, Google Workspace, Outlook/Hotmail, Microsoft 365, Yahoo...) and how long the check took.
 
-**You pay only for conclusive results.** `unknown` (server did not answer, greylisting, no SMTP exit) and syntax errors are free.
+**You pay per email checked**, `unknown` included (the DNS and SMTP checks were made). Syntax errors are free, and so are the emails we could not check because our SMTP exit was down (reason `proxy_error` or `no_smtp_exit`).
 
 ## What makes it different
 
@@ -27,7 +27,7 @@ Clean an email list **without sending a single email**. For each address you get
 | `catch_all` | The domain accepts any address, so this one cannot be confirmed | yes |
 | `disposable` | Temporary/throwaway email domain | yes |
 | `role` | The mailbox exists but it is a group address (info@, support@...) | yes |
-| `unknown` | The server did not confirm or deny (timeout, greylisting, anti-spam block, no SMTP exit) | **no** |
+| `unknown` | The server did not confirm or deny (timeout, greylisting, anti-spam block), or our SMTP exit was down | yes (free when our SMTP exit was down: reason `proxy_error` or `no_smtp_exit`) |
 
 ## Input
 
@@ -76,15 +76,15 @@ Clean an email list **without sending a single email**. For each address you get
 
 | Event | Free plan | Bronze | Silver | Gold and up |
 |---|---|---|---|---|
-| Email checked with a conclusive result | $0.00085 | $0.00075 | $0.0007 | $0.0006 |
+| Email checked | $0.00085 | $0.00075 | $0.0007 | $0.0006 |
 
-`unknown` results and syntax errors are never charged. Set a maximum cost per run and the Actor stops cleanly.
+Every email checked is charged, `unknown` included. Free: syntax errors, and emails we could not check because our SMTP exit was down (reason `proxy_error` or `no_smtp_exit`). Set a maximum cost per run and the Actor stops cleanly.
 
 ## FAQ
 
 **Does it send emails?** No. The conversation ends at `RCPT TO`; `DATA` is never sent.
 
-**Why are some results `unknown`?** Some servers greylist, rate-limit or refuse verification connections. Those are retried once and, if still unanswered, returned as `unknown` for free.
+**Why are some results `unknown`?** Some servers greylist, rate-limit or refuse verification connections. Those are retried once and, if still unanswered, returned as `unknown` (charged like any checked email).
 
 **What is a catch-all domain?** A domain that accepts mail for every address (Google itself does this on google.com). The server cannot tell you whether a specific person exists there.
 
