@@ -97,7 +97,7 @@ Every email checked is charged, `unknown` included. Free: syntax errors, and ema
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/pomlabs~email-verifier/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"emails": ["pomexplica@gmail.com", "zz9q8w7e6r5t4y3u2i1o0p@gmail.com", "contact@mailinator.com"]}'
+  -d '{"emails": ["support@trawlyard.com", "zz9q8w7e6r5t4y3u2i1o0p@gmail.com", "contact@mailinator.com"]}'
 ```
 
 Python:
@@ -106,7 +106,7 @@ Python:
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
-run = client.actor("pomlabs/email-verifier").call(run_input={"emails": ["pomexplica@gmail.com", "zz9q8w7e6r5t4y3u2i1o0p@gmail.com", "contact@mailinator.com"]})
+run = client.actor("pomlabs/email-verifier").call(run_input={"emails": ["support@trawlyard.com", "zz9q8w7e6r5t4y3u2i1o0p@gmail.com", "contact@mailinator.com"]})
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
@@ -119,8 +119,8 @@ claude mcp add email-verifier "https://mcp.apify.com?tools=pomlabs/email-verifie
 
 ## Support, feedback and requests
 
-Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **pomexplica+support@gmail.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
+Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
-## More Actors by Pom Labs
+## More Actors by Trawlyard
 
 All our Actors: [apify.com/pomlabs](https://apify.com/pomlabs?utm_source=github&utm_medium=readme&utm_campaign=email-verifier)
